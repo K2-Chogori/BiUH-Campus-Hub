@@ -1,0 +1,5 @@
+{
+  "wired_dorm": false,
+  "probe_url": "http://www.msftconnecttest.com/connecttest.txt",
+  "expected_text": "Microsoft Connect Test"
+}

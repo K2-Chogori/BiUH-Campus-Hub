@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'unsafe-eval'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>BiUH Campus Hub</title><style>@@style.css@@</style></head>
+<body>
+<aside>
+<div class="brand"><svg viewBox="0 0 36 36" width="36" fill="none"><rect width="36" height="36" rx="11" fill="#aff1c7"/><path d="m8 14 10-6 10 6-10 6zM8 19l10 6 10-6M8 24l10 6 10-6" stroke="#143b33" stroke-width="2.2" stroke-linejoin="round"/></svg><div>BiUH<b>Campus Hub</b></div></div>
+<small>WORKSPACE</small><nav></nav>
+<footer><div><i></i> Live mode</div><span>Local desktop · v1.3.1</span></footer>
+</aside>
+<main>
+<header><div id="crumb">Workspace &nbsp; / &nbsp; Dashboard</div><div class="row"><span id="today"></span><button id="privacy">Hide details</button></div></header>
+<div id="notices" aria-live="polite"></div><section id="home">
+<div class="hero"><div><small>BIUH &nbsp; / &nbsp; STUDENT SERVICES</small>
+<h1>Campus overview</h1><p>Check your connection, print documents and track deadlines.</p></div>
+<svg class="campus" viewBox="0 0 340 170" fill="none" aria-hidden="true"><circle cx="233" cy="79" r="58" fill="#f3cf76"/>
+<path d="M0 166 53 128 100 150 172 118 234 144 300 100 340 121V176H0" fill="#92c9ab"/>
+<path d="M60 164V95l91-45v114M151 50l43 23v91h-43" fill="#fffcf1" stroke="#255d50" stroke-width="2"/>
+<path d="M150 51v113h44V73z" fill="#6bac94"/>
+<path d="M80 112l53-25m-53 41 53-25m-53 41 53-25" stroke="#255d50" stroke-width="7"/>
+<path d="M127 170v-36l97-42 62 21v57" fill="#fffcf1" stroke="#255d50" stroke-width="2"/>
+<path d="M224 92v78h62v-57z" fill="#649c8b"/>
+<path d="M140 146l71-30m-71 47 71-30" stroke="#255d50" stroke-width="7"/>
+<path d="M239 116v54m16-49v49m16-44v44" stroke="#255d50" stroke-width="5"/>
+<g fill="#296959"><ellipse cx="52" cy="137" rx="15" ry="29"/><ellipse cx="303" cy="132" rx="16" ry="34"/><ellipse cx="324" cy="154" rx="13" ry="26"/></g>
+<path d="M52 142v28m251-36v36M57 49l9 5 9-5m11-19 7 4 7-4" stroke="#255d50" stroke-width="2"/></svg></div>
+<div class="cards" id="cards"></div>
+<article><div class="between"><h2>Assignment queue</h2><button id="allTasks" class="link" onclick="show('learn')">View all &nbsp; →</button></div><div id="upcoming"></div></article>
+</section>
+<section id="print" hidden>
+<div class="between"><h1>Campus Print</h1><div class="row"><button id="disconnect" hidden onclick="paper('disconnect')">Disconnect</button><button class="primary" id="readPaper" onclick="paper('read')">Refresh account</button></div></div>
+<article id="printLogin"><div class="between"><h2>Campus account</h2><button class="link" onclick="show('settings')">Settings</button></div>
+<p id="loginHelp">Sign in here to check your balance, queue and history.</p>
+<div class="fields">
+<button class="primary" id="connectPaper" onclick="paper('connect')">Connect</button></div></article>
+<div class="pair"><article><small>PAPERCUT BALANCE</small><h1 id="balance">—</h1><div id="ps" class="muted">Connect your campus account first.</div></article>
+<article><div class="between"><h2>Web Print</h2><small>ONE COPY</small></div>
+<label id="drop"><input type="file" hidden id="file" accept=".pdf,.bmp,.dib,.gif,.jfif,.jif,.jpe,.jpeg,.jpg,.png,.tif,.tiff"><strong id="pick">Choose a file or drop it here</strong><span>PDF · BMP · DIB · GIF · JFIF · JIF · JPE · JPEG · JPG · PNG · TIF · TIFF &nbsp; / &nbsp; 12 MiB</span></label>
+<div class="between"><span id="progress">No submission</span><button id="send" class="primary" disabled>Submit once</button></div></article></div>
+<article>
+<div class="between" id="queueTools"><h2>Print queue</h2><div class="row">
+<span id="queueCount" class="tag"></span>
+<button id="refreshQueue" disabled onclick="queueAction()">Refresh queue</button></div></div>
+<p id="queueMessage" role="status"></p><div id="heldJobs"></div><div id="processing"></div>
+</article>
+<article><div class="between"><h2>Print history</h2><div class="row"><small>CURRENT PAGE ONLY</small>
+<select id="queueFilter"><option>Recent print jobs</option><option>Web Print activity</option></select></div></div><div id="history"></div><div id="jobs" hidden></div></article>
+<p>Release at a campus printer. If Web Print is unavailable, use the installed Mobility Print queue manually.</p>
+</section>
+<section id="net" hidden>
+<div class="between"><h1>Campus Network</h1><div class="row"><button id="watch"></button><button id="checkNow" class="primary" onclick="network('check')">Check now</button></div></div>
+<div class="pair"><article><small>CURRENT ROUTE</small><h2 id="ssid"></h2><p id="route"></p><small>LAST CHECK</small><p id="last"></p></article><article><small>CONNECTIVITY</small><h1 id="state"></h1><p id="detail"></p><div id="recovery"></div></article></div>
+<article><div class="between"><h2>Campus recovery</h2><button disabled id="arm"></button></div><p id="monitorOwner"></p><p id="armNote">Recovery requires a verified campus route and sign-in challenge.</p><button id="pollDelay"></button></article>
+<article><h2>Recent checks</h2><div id="log"></div></article></section>
+<section id="learn" hidden>
+<div class="between"><h1>Canvas Assistant</h1><div class="row"><button onclick="api.browse('https://learn.hibiuh.edu.cn')">Canvas ↗</button><button id="reload" class="primary" onclick="refresh()">Refresh tasks</button></div></div>
+<article><div class="between"><h2>Unsubmitted assignments</h2><select id="filter"><option>All pending</option><option>Overdue</option><option>With date</option><option>No date</option></select></div>
+<p id="cs"></p><div id="tasks"></div></article>
+<details><summary>Canvas access &amp; scope</summary><p>Read-only · Active courses · Shanghai time. Only explicitly unsubmitted online assignments appear. Check external tools and paper submissions separately.</p>
+<button onclick="show('settings')">Settings</button></details></section>
+<section id="settings" hidden>
+<div class="between"><h1>Settings</h1><span id="savedMsg" role="status"></span></div>
+<div class="prefNav" role="group" aria-label="Settings">
+<button data-pane="account">Accounts</button><button data-pane="look">Appearance</button><button data-pane="services">Network &amp; Print</button><button data-pane="windows">Windows</button></div>
+<div id="lookPane" class="prefPane" hidden>
+<article class="between"><div><h2>Appearance</h2><p>Changes apply immediately on this PC.</p></div>
+<div class="row"><label>Mode<select id="theme"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select></label>
+<label>Language<select id="language"><option value="zh">简体中文</option><option value="hant">繁體中文</option><option value="en" selected>English (United States)</option><option value="de">Deutsch (Deutschland)</option></select></label></div></article>
+
+<article><div class="between"><h2>Accent color</h2><button id="resetRGB">Reset</button></div>
+<p>Select a preset or enter red, green and blue values from 0 to 255.</p>
+<div id="swatches"></div><div class="colorLine"><input type="color" id="picker" aria-label="RGB"><div class="components">
+<label>R<input id="red" type="number" min="0" max="255" step="1"></label>
+<label>G<input id="green" type="number" min="0" max="255" step="1"></label>
+<label>B<input id="blue" type="number" min="0" max="255" step="1"></label></div>
+<output id="hex"></output><button class="primary" id="applyRGB">Apply color</button></div>
+</article></div>
+<div id="servicesPane" class="prefPane" hidden>
+<article><div class="between"><h2>Connectivity checks</h2><small>10 – 3600 s</small></div>
+<p>The next check uses this delay. Login cooldowns are maintained separately.</p>
+<div class="row"><label for="interval">Check interval (seconds)</label><input type="number" min="10" max="3600" id="interval" step="1"><button id="applyInterval" class="primary">Apply interval</button></div></article>
+<article><h2>Campus Print</h2><label class="toggle"><input type="checkbox" id="direct">Bypass proxy for campus printing</label>
+<p>Campus access is required. Changes take effect after restarting Hub. Windows and Canvas proxy settings stay unchanged.</p>
+<div id="activeRoute" class="tag"></div></article></div>
+<div id="windowsPane" class="prefPane" hidden>
+<article><h2>Startup</h2>
+<label class="wideToggle"><span>Launch when I sign in to Windows</span><input id="autostart" type="checkbox" disabled></label>
+<label class="wideToggle"><span>Start silently in the system tray</span><input id="silent" type="checkbox"></label>
+<p>Double-click the tray icon or open Hub again to show the window.</p></article>
+<article><h2>Shortcuts</h2><p>Create a shortcut to launch Hub from either location. Existing shortcuts cannot be duplicated.</p>
+<label class="wideToggle"><div><b>Create desktop shortcut</b><span id="desktopLabel"></span></div><input type="checkbox" id="desktop" disabled></label>
+<label class="wideToggle"><div><b>Create Start menu shortcut</b><span id="start_menuLabel"></span></div><input type="checkbox" id="start_menu" disabled></label></article></div>
+<div id="accountPane" class="prefPane">
+<article><div class="between"><h2>Campus account</h2><span class="tag" id="campusFlag"></span></div>
+<p>Verify with Canvas first. If Canvas is unreachable, Hub can verify with PaperCut on campus. Printing requires campus access.</p><p id="accountPrint" role="status" hidden></p>
+<div class="fields"><input id="loginId" aria-label="Account" autocomplete="off" placeholder="Account"><input id="loginPwd" aria-label="Password" autocomplete="new-password" type="password" placeholder="Password">
+<button id="sessionCampus" disabled onclick="credential('campus','session')">Session only</button><button class="primary" id="saveCampus" disabled onclick="credential('campus','save')">Verify and save</button><button id="removeCampus" onclick="credential('campus','remove')">Remove</button></div>
+<p>Network recovery uses only the campus account saved in Hub Settings.</p></article>
+<article><div class="between"><h2>Canvas API</h2><span class="tag" id="canvasFlag"></span></div>
+<p>Use your own token for learn.hibiuh.edu.cn. Each user supplies their own.</p>
+<div class="fields"><input type="password" id="apiSecret" aria-label="Canvas API token" autocomplete="new-password" placeholder="Canvas API token">
+<button onclick="credential('canvas','session')">Session only</button><button class="primary" id="saveCanvas"  onclick="credential('canvas','save')">Save token</button><button id="removeCanvas" onclick="credential('canvas','remove')">Remove</button></div></article>
+<p id="vaultNote">Saved only in Windows Credential Manager for the current user. Leave blank to keep using your existing sign-in.</p>
+</div></section></main>
+<dialog id="ask"><h2 id="qtitle"></h2><p id="qtext"></p><form method="dialog" class="row"><button value="cancel">Cancel</button><button class="primary" value="ok">Confirm</button></form></dialog>
+<script>@@locale.js@@
+@@ui.js@@
+@@options.js@@</script></body></html>

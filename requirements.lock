@@ -1,0 +1,17 @@
+bottle==0.13.5
+cffi==2.1.1
+clr_loader==0.3.1
+jaraco.classes==3.4.0
+jaraco.context==6.1.2
+jaraco.functools==4.6.0
+keyring==25.7.0
+more-itertools==11.2.1
+pillow==13.0.0
+proxy_tools==0.1.0
+pycparser==3.12
+pypdfium2==5.15.2
+pythonnet==3.2.1
+pywebview==6.2.1
+pywin32-ctypes==0.2.3
+typing_extensions==4.16.0
+tzdata==2026.3
